@@ -1,0 +1,89 @@
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  th {
+    background: #007bff;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tr:nth-child(even) {
+    background: #f9f9f9;
+  }
+
+  tr:hover {
+    background: #e9f3ff;
+    transition: background 0.3s;
+  }
+
+  td a {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 0 4px;
+    display: inline-block;
+  }
+
+  td a[href*="edit"] {
+    background: #ffc107;
+    color: #000;
+  }
+
+  td a[href*="delete"] {
+    background: #dc3545;
+    color: #fff;
+  }
+
+  td a[href*="add-product"] {
+    background: #28a745;
+    color: #fff;
+  }
+
+  td a:hover {
+    opacity: 0.8;
+  }
+</style>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Details</th>
+    <th>Price</th>
+    <th>Action</th>
+  </tr>
+  <% for(var i=0; i<mydata.length; i++) { %>
+    <tr>
+      <td><%= i+1 %></td>
+      <td><%= mydata[i].pname %></td>
+      <td><%= mydata[i].pdetail %></td>
+      <td><%= mydata[i].pprice %></td>
+      <td>
+        <a href="/edit-product/<%= mydata[i]._id %>">Edit</a> 
+        <a href="/delete-product/<%= mydata[i]._id %>">Delete</a> 
+        <a href="/add-product">Add Product</a>
+      </td>
+    </tr>
+  <% } %>
+</table>

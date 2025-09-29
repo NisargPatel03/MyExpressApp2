@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Product</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        form {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 400px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px 10px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #0056b3;
+        }
+
+        td:first-child {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <form action="/update-product-process/<%= mydata._id %>" method="post">
+        <table>
+            <tr>
+                <td>Product Name</td>
+                <td><input type="text" name="txt1" value="<%= mydata.pname %>" placeholder="Enter Product Name" required></td>
+            </tr>
+            <tr>
+                <td>Product Detail</td>
+                <td><input type="text" name="txt2" value="<%= mydata.pdetail %>" placeholder="Enter Product Details" required></td>
+            </tr>
+            <tr>
+                <td>Product Price</td>
+                <td><input type="text" name="txt3" value="<%= mydata.pprice %>" placeholder="Enter Product Price" required></td>
+            </tr>
+        </table>
+        <input type="submit" value="Update Product">
+    </form>
+</body>
+</html>
